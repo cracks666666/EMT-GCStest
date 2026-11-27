@@ -15,12 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
         eye: [
             { value: 4, text: "自動張眼" },
             { value: 3, text: "對呼喚張眼" },
-            { value: 2, text: "對疼痛刺激張眼" },
+            { value: 2, text: "對壓力刺激張眼" },
             { value: 1, text: "沒有反應" }
         ],
         verbal: [
-            { value: 5, text: "回答完整且正確" },
-            { value: 4, text: "回答錯誤、文不對題" },
+            { value: 5, text: "人物、地點、時間定向正確" },
+            { value: 4, text: "能連貫對談，但定向混亂" },
             { value: 3, text: "只能說出單詞" },
             { value: 2, text: "只能發出聲音" },
             { value: 1, text: "沒有反應" }
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { value: 5, text: "對痛刺激能定位" },
             { value: 4, text: "對痛刺激有正常屈曲" },
             { value: 3, text: "對痛刺激有病態屈曲" },
-            { value: 2, text: "對痛刺激有伸張反應" },
+            { value: 2, text: "對痛刺激有伸展反應" },
             { value: 1, text: "沒有反應" }
         ]
     };
@@ -114,6 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         }
         resultContainer.innerHTML = resultHTML;
+        if (currentScenario.explanation) {
+            const explanation = document.createElement('p');
+            explanation.className = 'mt-2';
+            explanation.textContent = currentScenario.explanation;
+            resultContainer.firstElementChild.appendChild(explanation);
+        }
         submitBtn.classList.add('hidden');
         nextBtn.classList.remove('hidden');
         eyeResponseSelect.disabled = true;
